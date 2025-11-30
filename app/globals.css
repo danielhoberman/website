@@ -1,26 +1,801 @@
-@import "tailwindcss";
+/* Minimal, content-first styling inspired by jsilb.com */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-light: #ffffff;
+  --bg-dark: #1a1a1a;
+  --text-light: #1a1a1a;
+  --text-dark: #e0e0e0;
+  --border-light: #e0e0e0;
+  --border-dark: #333333;
+  --link-light: #1a1a1a;
+  --link-dark: #e0e0e0;
+  --link-hover-light: #666666;
+  --link-hover-dark: #b0b0b0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="light"] {
+  --bg: var(--bg-light);
+  --text: var(--text-light);
+  --border: var(--border-light);
+  --link: var(--link-light);
+  --link-hover: var(--link-hover-light);
 }
 
+[data-theme="dark"] {
+  --bg: var(--bg-dark);
+  --text: var(--text-dark);
+  --border: var(--border-dark);
+  --link: var(--link-dark);
+  --link-hover: var(--link-hover-dark);
+}
+
+/* Default to system preference */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme]) {
+    --bg: var(--bg-dark);
+    --text: var(--text-dark);
+    --border: var(--border-dark);
+    --link: var(--link-dark);
+    --link-hover: var(--link-hover-dark);
   }
 }
 
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: var(--bg-light);
+    --text: var(--text-light);
+    --border: var(--border-light);
+    --link: var(--link-light);
+    --link-hover: var(--link-hover-light);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-orbitron), 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Header */
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+  position: relative;
+}
+
+.nav {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nav-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav-title:hover {
+  color: var(--link-hover);
+}
+
+/* Rocket Icon - Subtle hand-drawn style */
+.rocket-icon {
+  opacity: 0.65;
+  color: var(--text);
+  flex-shrink: 0;
+  filter: contrast(0.9);
+}
+
+/* Countdown */
+.countdown-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem 0;
+  border-top: 1px dashed var(--border);
+  border-top-width: 1px;
+  border-top-style: dashed;
+  opacity: 0.7;
+}
+
+.countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  letter-spacing: 0.05em;
+}
+
+.countdown-label {
+  opacity: 0.8;
+}
+
+.countdown-days {
+  font-weight: 600;
+  font-size: 1em;
+}
+
+.countdown-time {
+  font-weight: 600;
+  font-size: 1em;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.countdown-separator {
+  opacity: 0.6;
+  margin: 0 0.2rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--link-hover);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  color: var(--text);
+  transition: opacity 0.2s;
+}
+
+.theme-toggle:hover {
+  opacity: 0.7;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px dashed var(--border);
+  padding: 2rem 0;
+  margin-top: 4rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.7;
+  position: relative;
+}
+
+.footer-decoration {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+}
+
+.sketch-star {
+  font-size: 0.75rem;
+  transform: rotate(0deg);
+  display: inline-block;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* Home Page */
+.intro {
+  margin-bottom: 3rem;
+}
+
+.intro-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.intro-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.recent-posts {
+  margin-top: 3rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.more-link {
+  margin-top: 1.5rem;
+}
+
+/* Post List */
+.post-list {
+  list-style: none;
+}
+
+.post-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed var(--border);
+  position: relative;
+}
+
+.post-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.post-link {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.post-link:hover .post-title {
+  color: var(--link-hover);
+}
+
+.post-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.post-meta {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  letter-spacing: 0.02em;
+}
+
+.post-summary {
+  margin-top: 0.5rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* Blog Post */
+.post {
+  margin-bottom: 3rem;
+}
+
+.post-header {
+  margin-bottom: 2rem;
+}
+
+.post-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-date {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  display: block;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  letter-spacing: 0.02em;
+}
+
+.post-content {
+  line-height: 1.8;
+}
+
+.post-content h2 {
+  font-size: 1.75rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.post-content h3 {
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-content p {
+  margin-bottom: 1.25rem;
+}
+
+.post-content ul,
+.post-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.post-content li {
+  margin-bottom: 0.5rem;
+}
+
+.post-content code {
+  background-color: var(--border);
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.post-content pre {
+  background-color: var(--border);
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+}
+
+.post-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.post-content blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  margin-left: 0;
+  margin-bottom: 1.25rem;
+  opacity: 0.8;
+}
+
+.post-content a {
+  text-decoration: underline;
+}
+
+.post-content-wrapper {
+  /* Container for post content with interactive elements */
+}
+
+/* Interactive Demo */
+.interactive-demo {
+  margin: 2rem 0;
+  padding: 2rem;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  background-color: var(--bg);
+  text-align: center;
+}
+
+.demo-message {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.demo-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+}
+
+.counter-label {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.counter-value {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text);
+  min-width: 3ch;
+  text-align: center;
+}
+
+.demo-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.demo-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-family: var(--font-orbitron), 'Orbitron', sans-serif;
+  background-color: var(--text);
+  color: var(--bg);
+  border: 1px solid var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.demo-button:hover {
+  background-color: var(--link-hover);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.demo-button:active {
+  transform: translateY(0);
+}
+
+.demo-button-secondary {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px dashed var(--border);
+}
+
+.demo-button-secondary:hover {
+  background-color: var(--border);
+  color: var(--text);
+}
+
+.demo-visual {
+  margin-top: 1.5rem;
+  height: 8px;
+  background-color: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.demo-bar {
+  height: 100%;
+  background-color: var(--text);
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+/* Experience */
+.experience-list {
+  list-style: none;
+}
+
+.experience-item {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px dashed var(--border);
+  position: relative;
+}
+
+.experience-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.experience-title {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+}
+
+.experience-company {
+  font-size: 1rem;
+  opacity: 0.8;
+  font-weight: normal;
+}
+
+.experience-dates {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 0.75rem;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  letter-spacing: 0.02em;
+}
+
+.experience-summary {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Projects */
+.projects-section {
+  margin-bottom: 3rem;
+}
+
+.project-list {
+  list-style: none;
+}
+
+.project-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed var(--border);
+  position: relative;
+}
+
+.project-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-link {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.project-description {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Empty State */
+.empty-state {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* NASA Sketch Annotations - Optional decorative elements */
+.section-title::before {
+  content: '→';
+  margin-right: 0.5rem;
+  opacity: 0.4;
+  font-size: 0.9em;
+}
+
+/* Pencil-style dividers */
+.post-item::before,
+.experience-item::before,
+.project-item::before {
+  content: '';
+  position: absolute;
+  left: -0.5rem;
+  top: 50%;
+  width: 2px;
+  height: 20px;
+  background: var(--border);
+  opacity: 0.3;
+  transform: translateY(-50%);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .nav {
+    padding: 0 1rem;
+  }
+
+  .countdown-wrapper {
+    padding: 0.75rem 1rem 0;
+  }
+
+  .intro-title {
+    font-size: 2rem;
+  }
+
+  .post-title {
+    font-size: 2rem;
+  }
+
+  .experience-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .post-item::before,
+  .experience-item::before,
+  .project-item::before {
+    display: none;
+  }
+}
+
+/* Rocket Launch Animation - Side of Screen */
+.rocket-side-container {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  width: 120px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.6;
+  transition: opacity 0.3s ease-in;
+}
+
+.rocket-side-container.launch-triggered {
+  opacity: 0.8;
+}
+
+.rocket-side-svg {
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+}
+
+.rocket-body {
+  transform-origin: 75px 380px;
+  transition: transform 0.1s ease-out;
+}
+
+.launch-pad {
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.smoke-group {
+  transition: opacity 0.3s ease-out;
+}
+
+.exhaust-group {
+  transform-origin: 75px 380px;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.exhaust-flame {
+  animation: exhaustFlicker 0.2s ease-in-out infinite alternate;
+}
+
+.exhaust-flame-2 {
+  animation: exhaustFlicker 0.18s ease-in-out infinite alternate;
+  animation-delay: 0.08s;
+}
+
+.status-indicators {
+  transition: opacity 0.3s ease-out;
+}
+
+@keyframes exhaustFlicker {
+  0% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scaleY(1.2) scaleX(0.9);
+    opacity: 0.5;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-40px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Launch animation when triggered */
+.rocket-side-container.launch-triggered .rocket-body {
+  animation: rocketLaunchSide 6s ease-in-out forwards;
+}
+
+.rocket-side-container.launch-triggered .exhaust-group {
+  animation: rocketLaunchSide 6s ease-in-out forwards;
+}
+
+.rocket-side-container.launch-triggered .smoke-group {
+  animation: rocketLaunchSide 6s ease-in-out forwards;
+}
+
+@keyframes rocketLaunchSide {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-400px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Rocket is fixed-positioned, so it doesn't affect content layout */
+@media (max-width: 900px) {
+  .rocket-side-container {
+    right: 1rem;
+    bottom: 1rem;
+    width: 80px;
+    height: 200px;
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 600px) {
+  .rocket-side-container {
+    display: none;
+  }
 }
