@@ -19,6 +19,12 @@ export const metadata: Metadata = {
     template: "%s | Daniel Hoberman",
   },
   description: "Software Engineer II at Smartsheet. Personal website and blog.",
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/icon.svg',
+  },
 };
 
 export default function RootLayout({
@@ -32,8 +38,8 @@ export default function RootLayout({
         <LaunchProvider>
           <Header />
           <main>{children}</main>
-          <Footer />
           <RocketLaunch />
+          <Footer />
         </LaunchProvider>
       </body>
     </html>

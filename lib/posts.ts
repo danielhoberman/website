@@ -12,6 +12,7 @@ export interface Post {
   date: string;
   summary: string;
   content: string;
+  category?: string;
 }
 
 export function getPostSlugs(): string[] {
@@ -39,6 +40,7 @@ export async function getPostBySlug(slug: string): Promise<Post> {
     date: data.date || '',
     summary: data.summary || '',
     content: contentHtml,
+    category: data.category || 'Uncategorized',
   };
 }
 

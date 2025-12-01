@@ -1,224 +1,215 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLaunch } from './LaunchContext';
 
-export default function RocketLaunch() {
-  const { shouldLaunch, timeRemaining, resetLaunch } = useLaunch();
-  const [isAnimating, setIsAnimating] = useState(false);
-  
-  // Calculate progress (0 to 1) - 0 means ready to launch, 1 means just started
-  const initialTime = 120; // 2 minutes
-  const progress = Math.max(0, Math.min(1, timeRemaining / initialTime));
-  const launchProgress = 1 - progress; // Inverted: 0 = start, 1 = launch
+export default function OrbitingRocket() {
+  const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
 
   useEffect(() => {
-    if (shouldLaunch && !isAnimating) {
-      setIsAnimating(true);
-      // Reset after animation completes (6 seconds)
-      const timer = setTimeout(() => {
-        setIsAnimating(false);
-        resetLaunch();
-      }, 6000);
-      return () => clearTimeout(timer);
-    }
-  }, [shouldLaunch, isAnimating, resetLaunch]);
+    setMounted(true);
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+          const newTheme = document.documentElement.getAttribute('data-theme') as 'light' | 'dark' || 'dark';
+          setTheme(newTheme);
+        }
+      });
+    });
 
-  // Calculate smoke opacity and amount based on countdown
-  const smokeOpacity = Math.min(0.8, launchProgress * 1.5);
-  const smokeAmount = Math.floor(launchProgress * 8); // 0-8 smoke particles
-  
-  // Launch pad retraction (0 = fully extended, 1 = fully retracted)
-  const padRetraction = Math.min(1, launchProgress * 1.2);
-  
-  // Rocket subtle movement/shake as it prepares
-  const rocketShake = launchProgress > 0.7 ? (launchProgress - 0.7) * 3 : 0;
+    observer.observe(document.documentElement, { attributes: true });
+
+    const initialTheme = document.documentElement.getAttribute('data-theme') as 'light' | 'dark' || 'dark';
+    setTheme(initialTheme);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className={`rocket-side-container ${isAnimating ? 'launch-triggered' : ''}`}>
+    <div className={`orbit-container ${mounted ? 'active' : ''}`}>
       <svg
-        className="rocket-side-svg"
-        viewBox="0 0 150 400"
-        preserveAspectRatio="xMidYMin meet"
+        className="orbit-svg"
+        width="100%"
+        height="100%"
+        viewBox="0 0 800 200"
+        preserveAspectRatio="xMidYMid slice"
       >
-        {/* Launch Pad / Holder Mechanism */}
-        <g className="launch-pad" style={{ transform: `translateY(${padRetraction * 20}px)` }}>
-          {/* Left support arm */}
-          <path
-            d="M40 380 L50 360 L50 380 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={0.6 - padRetraction * 0.6}
-          />
-          {/* Right support arm */}
-          <path
-            d="M110 380 L100 360 L100 380 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={0.6 - padRetraction * 0.6}
-          />
-          {/* Base platform */}
-          <line
-            x1="45"
-            y1="380"
-            x2="105"
-            y2="380"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeDasharray="3,2"
-            opacity={0.5 - padRetraction * 0.5}
-          />
+        <defs>
+          {/* Grayscale Engine Gradient */}
+          <linearGradient id="cruiseGradient" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="var(--flame-color-start)" />
+            <stop offset="100%" stopColor="var(--flame-color-end)" />
+          </linearGradient>
+        </defs>
+
+        {/* --- BACKGROUND STARS (Increased Density) --- */}
+        <g className="starfield-back" fill="var(--star-color)">
+          {/* Layer 1 - Further back, slower */}
+          <circle cx="100" cy="50" r="1.5" opacity="0.4" />
+          <circle cx="300" cy="150" r="1" opacity="0.3" />
+          <circle cx="500" cy="30" r="2" opacity="0.2" />
+          <circle cx="700" cy="180" r="1.5" opacity="0.3" />
+          <circle cx="200" cy="120" r="1" opacity="0.5" />
+          <circle cx="50" cy="10" r="1" opacity="0.2" />
+          <circle cx="150" cy="180" r="0.5" opacity="0.6" />
+          <circle cx="350" cy="70" r="1.5" opacity="0.4" />
+          <circle cx="550" cy="150" r="1" opacity="0.3" />
+          <circle cx="750" cy="90" r="2" opacity="0.2" />
+          <circle cx="250" cy="10" r="0.8" opacity="0.5" />
+          <circle cx="450" cy="185" r="1.2" opacity="0.3" />
+          <circle cx="650" cy="70" r="1" opacity="0.4" />
+          <circle cx="50" cy="130" r="1.8" opacity="0.6" />
+          <circle cx="180" cy="20" r="1" opacity="0.3" />
+          <circle cx="380" cy="110" r="1.3" opacity="0.5" />
+          <circle cx="580" cy="190" r="0.7" opacity="0.4" />
+          <circle cx="780" cy="60" r="1.6" opacity="0.3" />
+          <circle cx="90" cy="75" r="1.1" opacity="0.4" />
+          <circle cx="290" cy="165" r="0.9" opacity="0.2" />
+          <circle cx="490" cy="45" r="1.7" opacity="0.5" />
+          <circle cx="690" cy="135" r="1.4" opacity="0.3" />
+        </g>
+        <g className="starfield-front" fill="var(--star-color)">
+          {/* Layer 2 - Closer, faster */}
+          <circle cx="50" cy="180" r="2" opacity="0.8" />
+          <circle cx="400" cy="20" r="3" opacity="0.6" />
+          <circle cx="650" cy="100" r="2" opacity="0.7" />
+          <circle cx="750" cy="150" r="2.5" opacity="0.9" />
+          <circle cx="150" cy="60" r="2.5" opacity="0.7" />
+          <circle cx="350" cy="160" r="1.8" opacity="0.8" />
+          <circle cx="550" cy="40" r="3.2" opacity="0.9" />
+          <circle cx="20" cy="90" r="2.8" opacity="0.7" />
+          <circle cx="220" cy="140" r="2.2" opacity="0.8" />
+          <circle cx="420" cy="60" r="3" opacity="0.6" />
+          <circle cx="620" cy="170" r="2.7" opacity="0.9" />
+          <circle cx="720" cy="25" r="2.4" opacity="0.7" />
+          <circle cx="120" cy="110" r="2.1" opacity="0.8" />
+          <circle cx="320" cy="190" r="1.9" opacity="0.0" />
+          <circle cx="520" cy="80" r="2.6" opacity="0.7" />
+          <circle cx="720" cy="160" r="2.3" opacity="0.8" />
+          <circle cx="10" cy="30" r="2.9" opacity="0.6" />
         </g>
 
-        {/* Smoke particles - gradually appearing */}
-        <g className="smoke-group" opacity={smokeOpacity}>
-          {Array.from({ length: smokeAmount }).map((_, i) => {
-            const offsetX = (i % 3 - 1) * 8;
-            const offsetY = i * 12;
-            const size = 4 + (i % 3) * 2;
-            return (
-              <circle
-                key={i}
-                cx={75 + offsetX}
-                cy={380 - offsetY}
-                r={size}
-                fill="currentColor"
-                opacity={0.3 - (i * 0.03)}
-                style={{
-                  animation: `smokeRise ${2 + i * 0.3}s ease-out infinite`,
-                  animationDelay: `${i * 0.2}s`,
-                }}
-              />
-            );
-          })}
-        </g>
-
-        {/* Exhaust flame - grows as countdown progresses */}
-        <g className="exhaust-group" opacity={Math.min(1, launchProgress * 2)}>
-          <path
-            d="M70 380 Q75 400 80 380 Q77 390 75 385 Q73 390 70 380"
-            className="exhaust-flame"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{
-              transform: `scaleY(${0.5 + launchProgress * 0.5})`,
-            }}
-          />
-          <path
-            d="M68 375 Q75 395 82 375 Q77 385 75 380 Q73 385 68 375"
-            className="exhaust-flame exhaust-flame-2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            style={{
-              transform: `scaleY(${0.5 + launchProgress * 0.5})`,
-            }}
-          />
-        </g>
-
-        {/* Rocket body - subtle shake as it prepares */}
-        <g 
-          className="rocket-body"
-          style={{
-            transform: `translateX(${Math.sin(rocketShake * 10) * 2}px)`,
-            transition: 'transform 0.1s ease-out',
-          }}
-        >
-          {/* Nose cone */}
-          <path
-            d="M75 280 L65 310 L68 315 L75 310 L82 315 L85 310 L75 280 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          
-          {/* Main body */}
-          <path
-            d="M65 310 L65 360 L68 365 L82 365 L85 360 L85 310"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          
-          {/* Fins */}
-          <path
-            d="M65 330 L55 345 L65 345"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M85 330 L95 345 L85 345"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          
-          {/* Window - glows as launch approaches */}
-          <circle
-            cx="75"
-            cy="330"
-            r="4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            opacity={0.6 + launchProgress * 0.4}
-          />
-          
-          {/* Body details */}
-          <path
-            d="M68 315 L82 315"
-            stroke="currentColor"
-            strokeWidth="1"
-            opacity="0.6"
-          />
-          <path
-            d="M68 335 L82 335"
-            stroke="currentColor"
-            strokeWidth="1"
-            opacity="0.6"
-          />
-        </g>
-
-        {/* Status indicator lines - show readiness */}
-        <g className="status-indicators" opacity={launchProgress * 0.6}>
-          <line
-            x1="30"
-            y1="320"
-            x2="30"
-            y2="340"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeDasharray="2,2"
-          />
-          <line
-            x1="120"
-            y1="320"
-            x2="120"
-            y2="340"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeDasharray="2,2"
-          />
+        {/* --- MOVING ROCKET GROUP --- */}
+        <g className="rocket-assembly">
+          <g className="engine-burn">
+            <path d="M40 100 Q-10 85 -50 100 Q-10 115 40 100" fill="url(#cruiseGradient)" opacity="0.8" className="flame-pulse" />
+            <path d="M45 100 Q20 92 0 100 Q20 108 45 100" fill="var(--flame-core-color)" opacity="0.9" />
+          </g>
+          <g className="rocket-body">
+            <path d="M40 85 L100 85 Q110 85 120 100 Q110 115 100 115 L40 115 L40 85 Z" fill="var(--rocket-body-color)" stroke="var(--rocket-stroke-color)" strokeWidth="1" />
+            <path d="M40 85 L35 90 L35 110 L40 115 Z" fill="var(--rocket-nozzle-color)" />
+            <path d="M100 85 L100 115 Q130 115 140 100 Q130 85 100 85" fill="var(--rocket-accent-color)" stroke="var(--rocket-stroke-color)" strokeWidth="1" />
+            <ellipse cx="105" cy="100" rx="10" ry="6" fill="var(--window-fill)" stroke="var(--window-stroke)" strokeWidth="1.5" />
+            <ellipse cx="102" cy="98" rx="3" ry="1.5" fill="var(--window-reflection-color)" opacity="0.9" />
+            <path d="M50 85 L40 60 L70 85" fill="var(--rocket-accent-color)" stroke="var(--rocket-stroke-color)" />
+            <path d="M50 115 L40 140 L70 115" fill="var(--rocket-accent-color)" stroke="var(--rocket-stroke-color)" />
+            <line x1="70" y1="85" x2="70" y2="115" stroke="var(--rocket-stroke-color)" strokeWidth="0.5" />
+            <line x1="85" y1="85" x2="85" y2="115" stroke="var(--rocket-stroke-color)" strokeWidth="0.5" />
+            <rect x="75" y="95" width="10" height="10" fill="var(--detail-color)" opacity="0.3" rx="2" />
+          </g>
         </g>
       </svg>
+
+      <style jsx global>{`
+        /* 🚀 Grayscale Theming */
+
+        /* --- CSS VARIABLES (Default to Dark Mode / Space) --- */
+        .orbit-container {
+          --rocket-body-color: #F0F0F0;
+          --rocket-accent-color: #CCCCCC;
+          --rocket-stroke-color: #333;
+          --rocket-nozzle-color: #333;
+          --detail-color: #E0E0E0;
+          
+          --flame-color-start: #FFFFFF;
+          --flame-color-end: #EEEEEE;
+          --flame-core-color: #FFFFFF;
+          
+          --window-fill: #555;
+          --window-stroke: #CCC;
+          --window-reflection-color: #FFF;
+          
+          --star-color: #FFF; /* White stars for dark theme */
+          
+          width: 100%;
+          height: 200px;
+          overflow: hidden;
+          position: relative;
+        }
+
+        /* --- LIGHT MODE OVERRIDES (Day Sky / Atmosphere) --- */
+        [data-theme='light'] .orbit-container {
+          --rocket-body-color: #333333;
+          --rocket-accent-color: #666666;
+          --rocket-stroke-color: #F0F0F0;
+          --rocket-nozzle-color: #666;
+          --detail-color: #444444;
+
+          --flame-color-start: #111111;
+          --flame-color-end: #333333;
+          --flame-core-color: #000000;
+          
+          --window-fill: #999;
+          --window-stroke: #333;
+          --window-reflection-color: #000;
+          
+          --star-color: #000; /* Black stars for light theme */
+        }
+        
+        /* --- ANIMATION STYLES --- */
+
+        /* Removed specialOrbit animation */
+
+        .active .rocket-assembly {
+          animation: orbitPass 20s linear infinite;
+        }
+
+        @keyframes orbitPass {
+          0% { transform: translateX(-200px) translateY(0px); }
+          25% { transform: translateX(25vw) translateY(-10px); }
+          50% { transform: translateX(50vw) translateY(0px); }
+          75% { transform: translateX(75vw) translateY(10px); }
+          100% { transform: translateX(110vw) translateY(0px); }
+        }
+
+        .flame-pulse {
+          transform-origin: 40px 100px;
+          animation: enginePulse 0.2s alternate infinite;
+        }
+
+        @keyframes enginePulse {
+          from { transform: scaleX(1); opacity: 0.8; }
+          to { transform: scaleX(1.1); opacity: 0.6; }
+        }
+
+        /* Starfield animations adjusted to cover more distance */
+        .starfield-back {
+            animation: starScrollBack 40s linear infinite; /* Slower, further back */
+        }
+        .starfield-front {
+            animation: starScrollFront 20s linear infinite; /* Faster, closer */
+        }
+
+        @keyframes starScrollBack {
+          from { transform: translateX(0); }
+          to { transform: translateX(-2000px); } /* Longer distance */
+        }
+        
+        @keyframes starScrollFront {
+          from { transform: translateX(0); }
+          to { transform: translateX(-2000px); } /* Longer distance */
+        }
+        
+        .active .rocket-body {
+            transform-origin: center;
+            animation: zeroGRoll 10s ease-in-out infinite alternate;
+        }
+        
+        @keyframes zeroGRoll {
+            from { transform: rotate(1deg); }
+            to { transform: rotate(-1deg); }
+        }
+      `}</style>
     </div>
   );
 }

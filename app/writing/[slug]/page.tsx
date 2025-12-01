@@ -1,6 +1,5 @@
 import { getAllPosts, getPostBySlug } from '@/lib/posts';
 import { notFound } from 'next/navigation';
-import InteractiveDemo from '@/components/InteractiveDemo';
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
@@ -12,7 +11,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  
+
   if (!post) {
     return {
       title: 'Post Not Found',
@@ -33,9 +32,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
-  // Check if this post has an interactive demo
-  const hasInteractiveDemo = post.content.includes('id="interactive-demo"');
-
   return (
     <div className="container">
       <article className="post">
@@ -49,28 +45,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             })}
           </time>
         </header>
-        <div className="post-content-wrapper">
-          {hasInteractiveDemo ? (
-            <>
-              {post.content.split('<div id="interactive-demo"></div>').map((part, index, array) => (
-                <div key={index}>
-                  <div
-                    className="post-content"
-                    dangerouslySetInnerHTML={{ __html: part }}
-                  />
-                  {index < array.length - 1 && <InteractiveDemo />}
-                </div>
-              ))}
-            </>
-          ) : (
-            <div
-              className="post-content"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
-          )}
-        </div>
+        <div
+          className="post-content"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
       </article>
     </div>
   );
 }
-

@@ -285,6 +285,109 @@ a:hover {
   margin-top: 1.5rem;
 }
 
+/* Writing Table */
+.writing-table-container {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+
+.writing-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.writing-table thead {
+  border-bottom: 1px dashed var(--border);
+}
+
+.writing-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  letter-spacing: 0.02em;
+}
+
+.writing-table td {
+  padding: 1rem;
+  border-bottom: 1px dashed var(--border);
+  vertical-align: top;
+}
+
+.writing-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.writing-table tbody tr:hover {
+  background-color: var(--border);
+  opacity: 0.3;
+}
+
+.writing-table-date {
+  width: 120px;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.writing-table-category {
+  width: 140px;
+}
+
+.category-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+}
+
+.writing-table-title {
+  width: auto;
+}
+
+.writing-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.writing-link:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .writing-table {
+    font-size: 0.9rem;
+  }
+  
+  .writing-table th,
+  .writing-table td {
+    padding: 0.5rem;
+  }
+  
+  .writing-table-date {
+    width: 100px;
+    font-size: 0.8rem;
+  }
+  
+  .writing-table-category {
+    width: 100px;
+  }
+  
+  .category-tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
 /* Post List */
 .post-list {
   list-style: none;
@@ -519,6 +622,33 @@ a:hover {
 }
 
 /* Experience */
+.experience-bio {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.experience-bio p {
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  opacity: 0.9;
+}
+
+.experience-bio .contact-info {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.experience-bio .contact-info a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.experience-bio .contact-info a:hover {
+  color: var(--link-hover);
+}
+
 .experience-list {
   list-style: none;
 }

@@ -1,34 +1,28 @@
-import Link from 'next/link';
-import { getAllPosts } from '@/lib/posts';
-import PostList from '@/components/PostList';
-
 export const metadata = {
   title: 'Home',
   description: 'Personal website and blog',
 };
 
 export default async function Home() {
-  const allPosts = await getAllPosts();
-  const recentPosts = allPosts.slice(0, 3);
 
   return (
     <div className="container">
-      <section className="intro">
-        <h1 className="intro-title">Daniel Hoberman</h1>
-        <p className="intro-description">
-          Software Engineer II at Smartsheet. Building software and exploring technology.
+      <div className="experience-bio">
+        <p>
+          I'm a software engineer at Smartsheet, focused on building technology that has a real impact. I work primarily with graph databases to support AI systems, designing robust solutions that scale and perform efficiently.
         </p>
-      </section>
-
-      <section className="recent-posts">
-        <h2 className="section-title">Recent Posts</h2>
-        <PostList posts={recentPosts} />
-        {allPosts.length > 3 && (
-          <p className="more-link">
-            <Link href="/blog">View all posts →</Link>
-          </p>
-        )}
-      </section>
+  
+        <p>
+          My interests span machine learning, deep learning frameworks, programming language design, and database engineering. I enjoy diving into the inner workings of systems and sharing what I learn along the way.
+        </p>
+  
+        <p className="contact-info">
+          Feel free to reach out via{' '}
+          <a href="mailto:daniel.j.hoberman@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+          {' '}or connect with me on{' '}
+          <a href="https://www.linkedin.com/in/daniel-hoberman" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        </p>
+      </div>
     </div>
   );
-}
+}  

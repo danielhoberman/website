@@ -8,7 +8,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Moo',
-    description: 'An in-progress attempt at creating a programming language with AI-first features. Building a new language designed from the ground up to integrate AI capabilities seamlessly.',
+    description: 'Creating a programming language with AI-first features. Building a new language designed from the ground up to integrate AI capabilities seamlessly.',
     link: 'https://github.com/danielhoberman/moo',
     status: 'in-progress',
   },
@@ -20,7 +20,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Chess Engine',
-    description: 'A simple chess program implemented in Python using Pygame. Features chess game logic and interactive gameplay.',
+    description: 'A Python chess engine implemented with Pygame, featuring interactive gameplay and core chess logic. The engine is being developed with reference to techniques and concepts from the Chess Programming Wiki.',
     link: 'https://github.com/danielhoberman/chess-engine',
     status: 'in-progress',
   },
